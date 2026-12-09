@@ -45,4 +45,5 @@ services:
       - ./medicion:/app/medicion
       - ./experimentos:/app/experimentos
       - ./docs:/app/docs
+      - ./pruebas:/app/pruebas
     command: ["python", "-m", "cliente.cliente", "estado"]

@@ -143,11 +143,16 @@ function pintarNodos() {
 }
 
 function pintarLote() {
-  const tramos = foto.trabajos.flatMap(t => t.historial);
+  // la "ejecución actual" empieza después del último hueco de más de 10 min sin trabajos
+  const tramos = foto.trabajos.flatMap(t => t.historial).sort((a, b) => a.inicio - b.inicio);
   if (!tramos.length) { document.getElementById("lote").textContent = "sin ejecución"; return null; }
-  const ini = Math.min(...tramos.map(h => h.inicio));
+  let ini = tramos[0].inicio, cubre = tramos[0].fin || foto.ahora;
+  for (const h of tramos.slice(1)) {
+    if (h.inicio - cubre > 600) ini = h.inicio;
+    cubre = Math.max(cubre, h.fin || foto.ahora);
+  }
   const activo = foto.conteo.PENDIENTE + foto.conteo.CORRIENDO > 0;
-  const fin = activo ? foto.ahora : Math.max(...tramos.map(h => h.fin || foto.ahora));
+  const fin = activo ? foto.ahora : cubre;
   document.getElementById("lote").innerHTML =
     `Inicio de ejecución <b>${hora(ini)}</b> · Fin <b>${activo ? "en curso" : hora(fin)}</b> · Duración <b>${dur(fin - ini)}</b>`;
   return [ini, fin, activo];
@@ -158,8 +163,26 @@ function pintarGantt(rango) {
   if (!rango) { svg.innerHTML = ""; return; }
   const [ini, fin, activo] = rango;
   const nodos = foto.nodos.map(n => n.nodo);
-  for (const t of foto.trabajos) for (const h of t.historial) if (!nodos.includes(h.nodo)) nodos.push(h.nodo);
-  const W = svg.clientWidth || 1000, izq = 130, fila = 26, alto = 30 + nodos.length * fila;
+  const tramos = [];
+  for (const t of foto.trabajos) for (const h of t.historial) {
+    if ((h.fin || foto.ahora) < ini) continue;      // tramos de ejecuciones anteriores
+    if (!nodos.includes(h.nodo)) nodos.push(h.nodo);
+    tramos.push({t, h});
+  }
+  // carriles: los trabajos que corren a la vez en un nodo van en filas distintas
+  const carriles = {};                       // nodo -> [fin del último tramo de cada carril]
+  tramos.sort((a, b) => a.h.inicio - b.h.inicio);
+  for (const x of tramos) {
+    const c = carriles[x.h.nodo] = carriles[x.h.nodo] || [];
+    const finX = x.h.fin || foto.ahora;
+    let k = c.findIndex(f => f <= x.h.inicio + 0.01);
+    if (k < 0) { k = c.length; c.push(0); }
+    c[k] = finX; x.carril = k;
+  }
+  const W = svg.clientWidth || 1000, izq = 130, alto_c = 14, sep = 10;
+  const y0 = {}; let y = 22;
+  for (const n of nodos) { y0[n] = y; y += Math.max(1, (carriles[n] || []).length) * alto_c + sep; }
+  const alto = y + 4;
   svg.setAttribute("height", alto);
   const x = ts => izq + (W - izq - 10) * (ts - ini) / Math.max(fin - ini, 1);
   let s = "";
@@ -168,16 +191,17 @@ function pintarGantt(rango) {
     s += `<line x1="${x(ts)}" x2="${x(ts)}" y1="18" y2="${alto}" stroke="#263241"/>
           <text x="${x(ts)}" y="12" text-anchor="middle">${hora(ts)}</text>`;
   }
-  nodos.forEach((n, i) => {
+  for (const n of nodos) {
     const vivo = (foto.nodos.find(m => m.nodo === n) || {}).vivo;
-    s += `<text x="4" y="${34 + i * fila}" style="fill:${vivo ? "var(--texto)" : "var(--mal)"}">${esc(n)}</text>`;
-  });
-  for (const t of foto.trabajos) for (const h of t.historial) {
-    const i = nodos.indexOf(h.nodo), y = 22 + i * fila;
+    s += `<text x="4" y="${y0[n] + 11}" style="fill:${vivo ? "var(--texto)" : "var(--mal)"}">${esc(n)}</text>
+          <line x1="${izq}" x2="${W}" y1="${y0[n] - sep / 2}" y2="${y0[n] - sep / 2}" stroke="#1d2630"/>`;
+  }
+  for (const {t, h, carril} of tramos) {
+    const yy = y0[h.nodo] + carril * alto_c;
     const x0 = x(h.inicio), x1 = x(h.fin || foto.ahora), interrumpido = h.tipo && h.tipo !== "terminado";
     const titulo = `${t.job_id} (${t.modelo}) intento ${h.intento}\ninicio ${hora(h.inicio)} · fin ${h.fin ? hora(h.fin) : "en curso"}` +
                    `\nduración ${dur((h.fin || foto.ahora) - h.inicio)}${h.tipo ? "\n" + h.tipo : ""}`;
-    s += `<rect x="${x0}" y="${y}" width="${Math.max(x1 - x0, 2)}" height="${fila - 8}" rx="2"
+    s += `<rect x="${x0}" y="${yy}" width="${Math.max(x1 - x0, 2)}" height="${alto_c - 3}" rx="2"
            fill="${interrumpido ? "var(--mal)" : COLOR[t.modelo]}" opacity="${h.fin ? 0.9 : 0.55}"
            stroke="${t.job_id === seleccionado ? "#fff" : "none"}" onclick="seleccionar('${t.job_id}')">
            <title>${titulo}</title></rect>`;

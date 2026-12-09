@@ -23,18 +23,22 @@ def paso(texto):
 
 def main():
     stub = conectar()
+    # semilla nueva en cada demo: si se repite la demo, los trabajos son "nuevos" para el
+    # coordinador (con la misma semilla, la idempotencia diría que ya existen y no correría nada)
+    semilla = int(time.time()) % 100000
+    print(f"Semilla de esta demo: {semilla}")
     paso("1) ENVÍO REPETIDO (idempotencia)")
     cfg = {"tipo": "lasso", "alpha": 0.5}
-    r1 = enviar(stub, "lineal", cfg, semilla=7, etiqueta="demo")
+    r1 = enviar(stub, "lineal", cfg, semilla=semilla, etiqueta="demo")
     print(f"Primer envío : job_id={r1.trabajos[0].job_id} nuevos={r1.nuevos} ya_existian={r1.ya_existian}")
-    r2 = enviar(stub, "lineal", cfg, semilla=7, etiqueta="demo")
+    r2 = enviar(stub, "lineal", cfg, semilla=semilla, etiqueta="demo")
     print(f"Segundo envío: job_id={r2.trabajos[0].job_id} nuevos={r2.nuevos} ya_existian={r2.ya_existian}")
     print("-> mismo job_id (hash de modelo + configuración + datos + semilla); no se duplicó.")
 
     paso("2) FALLA INYECTADA: detener un nodo a media CNN")
-    epocas = int(os.environ.get("EPOCAS_DEMO", 12))
-    r = enviar(stub, "cnn", {"filtros": 16, "epocas": epocas, "tam_imagen": 64},
-               {"tasa": [0.001, 0.002, 0.003]}, semilla=7, etiqueta="demo-falla")
+    epocas = int(os.environ.get("EPOCAS_DEMO", 10))      # ~3 min por CNN
+    r = enviar(stub, "cnn", {"filtros": 8, "epocas": epocas, "tam_imagen": 64},
+               {"tasa": [0.001, 0.002, 0.003]}, semilla=semilla, etiqueta="demo-falla")
     ids = [t.job_id for t in r.trabajos]
     print(f"{len(ids)} CNN enviadas. Esperando a que una pase la época 2...")
     while True:
@@ -47,7 +51,8 @@ def main():
     victima = corriendo[0]
     print(f"\n>>> DETENGAN AHORA EL NODO  {victima['nodo']}  (corre {victima['job_id']}, "
           f"época {victima['progreso']['epoca']}/{epocas})")
-    print(">>> en esa laptop:  docker compose -f compose.nodo.yml stop nodo")
+    print(f">>> en esa laptop:  docker stop {victima['nodo'].split('-')[-1]}")
+    print(">>>   (o: docker compose -f compose.nodo.yml stop nodo)")
     input(">>> presionen ENTER cuando lo hayan detenido...")
     t0 = time.time()
     while True:
