@@ -1,0 +1,74 @@
+{
+  "corridas": [
+    {
+      "nodos": [
+        "laptop1-6568aa",
+        "laptop4-0c99de"
+      ],
+      "arranque_s": 11.426404237747192,
+      "ejecucion_s": 1085.2085449695587,
+      "total_s": 1096.634949207306,
+      "fallidos": 0,
+      "reasignaciones": 0,
+      "por_nodo": {
+        "laptop1-6568aa": 21,
+        "laptop4-0c99de": 13
+      },
+      "metricas_vs_base": {
+        "mlp": {
+          "n": 18,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        },
+        "cnn": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        },
+        "lineal": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        }
+      }
+    },
+    {
+      "nodos": [
+        "laptop1-6568aa",
+        "laptop4-0c99de"
+      ],
+      "arranque_s": 11.426404237747192,
+      "ejecucion_s": 1075.058420419693,
+      "total_s": 1086.4848246574402,
+      "fallidos": 0,
+      "reasignaciones": 0,
+      "por_nodo": {
+        "laptop1-6568aa": 20,
+        "laptop4-0c99de": 14
+      },
+      "metricas_vs_base": {
+        "mlp": {
+          "n": 18,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        },
+        "cnn": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        },
+        "lineal": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        }
+      }
+    }
+  ]
+}

@@ -61,6 +61,12 @@
     <svg id="gantt" width="100%" height="120"></svg>
   </section>
 
+  <section class="ancho">
+    <h2>Trabajos terminados en el tiempo (total y por nodo)</h2>
+    <div class="leyenda" id="leyenda-lineas"></div>
+    <svg id="lineas" width="100%" height="240"></svg>
+  </section>
+
   <section>
     <h2>Avance del trabajo seleccionado</h2>
     <div id="detalle" class="tenue">Haz clic en un trabajo de la tabla o de la línea de tiempo.</div>
@@ -211,6 +217,39 @@ function pintarGantt(rango) {
   svg.innerHTML = s;
 }
 
+const PALETA = ["#4aa3ff", "#b07cff", "#ffb347", "#3ecf8e", "#ff7eb6", "#7fdbda", "#e0c341"];
+
+function pintarLineas(rango) {
+  const svg = document.getElementById("lineas"), ley = document.getElementById("leyenda-lineas");
+  if (!rango) { svg.innerHTML = ""; ley.innerHTML = ""; return; }
+  const [ini, fin] = rango;
+  const hechos = foto.trabajos.filter(t => t.estado === "TERMINADO" && t.fin >= ini)
+                              .sort((a, b) => a.fin - b.fin);
+  const nodos = [...new Set(hechos.map(t => t.nodo))].sort();
+  const W = svg.clientWidth || 1000, H = 240, izq = 44, der = 12, arr = 14, aba = 28;
+  const x = ts => izq + (W - izq - der) * (ts - ini) / Math.max(fin - ini, 1);
+  const total = Math.max(hechos.length, 1);
+  const y = n => arr + (H - arr - aba) * (1 - n / total);
+  let s = "";
+  for (let k = 0; k <= 4; k++) {                       // ejes
+    const n = Math.round(total * k / 4), ts = ini + (fin - ini) * k / 4;
+    s += `<line x1="${izq}" x2="${W - der}" y1="${y(n)}" y2="${y(n)}" stroke="#263241"/>
+          <text x="${izq - 6}" y="${y(n) + 4}" text-anchor="end">${n}</text>
+          <text x="${x(ts)}" y="${H - 8}" text-anchor="middle">${hora(ts)}</text>`;
+  }
+  const escalon = (lista, color, ancho) => {          // curva acumulada en escalones
+    let d = `M${x(ini)} ${y(0)}`, n = 0;
+    for (const t of lista) { d += ` H${x(t.fin)} V${y(++n)}`; }
+    d += ` H${x(fin)}`;
+    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${ancho}"/>`;
+  };
+  nodos.forEach((n, i) => { s += escalon(hechos.filter(t => t.nodo === n), PALETA[i % PALETA.length], 1.5); });
+  s += escalon(hechos, "var(--texto)", 2.5);
+  svg.innerHTML = s;
+  ley.innerHTML = `<span><i style="background:var(--texto)"></i>total (${hechos.length})</span>` +
+    nodos.map((n, i) => `<span><i style="background:${PALETA[i % PALETA.length]}"></i>${esc(n)} (${hechos.filter(t => t.nodo === n).length})</span>`).join("");
+}
+
 function pintarTabla() {
   document.getElementById("tabla").innerHTML = foto.trabajos.slice().reverse().map(t => {
     const p = t.progreso || {};
@@ -244,7 +283,8 @@ function pintarCurva() {
 function seleccionar(j) { seleccionado = j; if (foto) pintarTodo(); }
 
 function pintarTodo() {
-  pintarKpis(); pintarNodos(); pintarGantt(pintarLote()); pintarTabla(); pintarCurva();
+  const rango = pintarLote();
+  pintarKpis(); pintarNodos(); pintarGantt(rango); pintarLineas(rango); pintarTabla(); pintarCurva();
   document.getElementById("datos").textContent = foto.version_datos ? `datos ${foto.version_datos}` : "";
 }
 

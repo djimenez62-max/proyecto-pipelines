@@ -1,0 +1,121 @@
+{
+  "corridas": [
+    {
+      "nodos": [
+        "laptop1-6568aa",
+        "laptop4-0c99de",
+        "laptop2-c5229e",
+        "laptop3-51a5a3"
+      ],
+      "arranque_s": 11.426404237747192,
+      "ejecucion_s": 543.5100121498108,
+      "total_s": 554.936416387558,
+      "fallidos": 0,
+      "reasignaciones": 0,
+      "por_nodo": {
+        "laptop1-6568aa": 9,
+        "laptop4-0c99de": 6,
+        "laptop2-c5229e": 9,
+        "laptop3-51a5a3": 10
+      },
+      "metricas_vs_base": {
+        "mlp": {
+          "n": 18,
+          "faltan": 0,
+          "max_dif": 1.287702900733776,
+          "coincide": false
+        },
+        "cnn": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.015079073188672354,
+          "coincide": false
+        },
+        "lineal": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        }
+      }
+    },
+    {
+      "nodos": [
+        "laptop1-6568aa",
+        "laptop4-0c99de",
+        "laptop2-c5229e",
+        "laptop3-51a5a3"
+      ],
+      "arranque_s": 11.426404237747192,
+      "ejecucion_s": 500.7958779335022,
+      "total_s": 512.2222821712494,
+      "fallidos": 0,
+      "reasignaciones": 0,
+      "por_nodo": {
+        "laptop1-6568aa": 10,
+        "laptop4-0c99de": 6,
+        "laptop2-c5229e": 8,
+        "laptop3-51a5a3": 10
+      },
+      "metricas_vs_base": {
+        "mlp": {
+          "n": 18,
+          "faltan": 0,
+          "max_dif": 0.6177951790153913,
+          "coincide": false
+        },
+        "cnn": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.02611254137550567,
+          "coincide": false
+        },
+        "lineal": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        }
+      }
+    },
+    {
+      "nodos": [
+        "laptop1-6568aa",
+        "laptop4-0c99de",
+        "laptop2-c5229e",
+        "laptop3-51a5a3"
+      ],
+      "arranque_s": 11.426404237747192,
+      "ejecucion_s": 551.2648596763611,
+      "total_s": 562.6912639141083,
+      "fallidos": 0,
+      "reasignaciones": 0,
+      "por_nodo": {
+        "laptop1-6568aa": 9,
+        "laptop4-0c99de": 4,
+        "laptop2-c5229e": 10,
+        "laptop3-51a5a3": 11
+      },
+      "metricas_vs_base": {
+        "mlp": {
+          "n": 18,
+          "faltan": 0,
+          "max_dif": 1.287702900733776,
+          "coincide": false
+        },
+        "cnn": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.015079073188672354,
+          "coincide": false
+        },
+        "lineal": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        }
+      }
+    }
+  ]
+}
