@@ -1,0 +1,173 @@
+syntax = "proto3";
+package pipelines;
+
+// Un solo servicio con dos "caras":
+//   - usuario / cliente / dashboard: Enviar, ConsultarTrabajo, ListarTrabajos,
+//     ObtenerResultado, ResumenPeticion, Estado, ObservarEventos, Reiniciar
+//   - nodos: Latido, PedirTrabajo, ReportarProgreso, GuardarCheckpoint,
+//     ObtenerCheckpoint, ReportarResultado, ReportarFallo
+service Coordinador {
+  // ---- usuario ----
+  rpc Enviar(Peticion) returns (RespuestaEnvio);
+  rpc ConsultarTrabajo(RefTrabajo) returns (InfoTrabajo);
+  rpc ListarTrabajos(FiltroTrabajos) returns (ListaTrabajos);
+  rpc ObtenerResultado(PideResultado) returns (Resultado);
+  rpc ResumenPeticion(RefPeticion) returns (Resumen);
+  rpc Estado(Vacio) returns (FotoEstado);
+  rpc ObservarEventos(Vacio) returns (stream Evento);   // streaming para el dashboard
+  rpc Reiniciar(Vacio) returns (Ack);                   // solo para medir (PERMITIR_REINICIO=1)
+
+  // ---- nodos ----
+  rpc Latido(LatidoNodo) returns (RespuestaLatido);      // heartbeat + health check
+  rpc PedirTrabajo(PideTrabajo) returns (Asignacion);    // consumidores competidores
+  rpc ReportarProgreso(Progreso) returns (Ack);
+  rpc GuardarCheckpoint(Checkpoint) returns (Ack);
+  rpc ObtenerCheckpoint(RefTrabajo) returns (Checkpoint);
+  rpc ReportarResultado(ResultadoNodo) returns (Ack);    // idempotente por job_id
+  rpc ReportarFallo(FalloNodo) returns (Ack);
+}
+
+message Vacio {}
+
+message Ack {
+  bool aceptado = 1;
+  string motivo = 2;
+}
+
+message RefTrabajo { string job_id = 1; }
+message RefPeticion { string peticion_id = 1; }
+
+message Peticion {
+  string modelo = 1;        // "lineal" | "mlp" | "cnn"   (otro -> INVALID_ARGUMENT)
+  string config_json = 2;   // configuración base
+  string grid_json = 3;     // opcional: {"alpha": [0.1, 1]} -> grid search
+  int32 semilla = 4;
+  string etiqueta = 5;      // libre: p. ej. "referencia" o "exp1"
+}
+
+message InfoTrabajo {
+  string job_id = 1;
+  string modelo = 2;
+  string config_json = 3;
+  int32 semilla = 4;
+  string version_datos = 5;
+  string estado = 6;        // PENDIENTE | CORRIENDO | TERMINADO | FALLIDO
+  string nodo = 7;
+  int32 intento = 8;
+  int32 reasignaciones = 9;
+  string progreso_json = 10;
+  string metricas_json = 11;
+  string error = 12;
+  double creado = 13;
+  double inicio = 14;
+  double fin = 15;
+  double segundos_entrenamiento = 16;
+}
+
+message RespuestaEnvio {
+  string peticion_id = 1;
+  repeated InfoTrabajo trabajos = 2;
+  int32 nuevos = 3;
+  int32 ya_existian = 4;    // idempotencia: el envío repetido no duplica
+}
+
+message FiltroTrabajos {
+  string peticion_id = 1;   // vacío = todos
+  string estado = 2;        // vacío = cualquiera
+}
+message ListaTrabajos { repeated InfoTrabajo trabajos = 1; }
+
+message PideResultado {
+  string job_id = 1;
+  bool incluir_modelo = 2;
+}
+message Resultado {
+  InfoTrabajo trabajo = 1;
+  bytes modelo = 2;
+  string formato_modelo = 3;
+}
+
+message Resumen {
+  string peticion_id = 1;
+  string etiqueta = 2;
+  int32 total = 3;
+  map<string, int32> por_estado = 4;
+  bool completa = 5;
+  string criterio = 6;
+  string mejor_job_id = 7;
+  string mejor_config_json = 8;
+  string mejor_metricas_json = 9;
+}
+
+message FotoEstado { string json = 1; }
+
+message Evento {
+  string tipo = 1;
+  double ts = 2;
+  string datos_json = 3;
+}
+
+message LatidoNodo {
+  string nodo = 1;
+  bool listo = 2;                     // health check: datos presentes y con el hash correcto
+  repeated string corriendo = 3;      // job_id que está entrenando
+  map<string, int32> cupos = 4;       // bulkhead: capacidad por modelo
+  int32 max_simultaneos = 5;
+  string version_datos = 6;           // hash de sus datos locales
+  double segundos_arranque = 7;       // de que arrancó el contenedor a "listo"
+  string motivo_no_listo = 8;
+}
+message RespuestaLatido {
+  repeated string cancelar = 1;       // trabajos que el nodo debe abandonar
+  string version_datos_esperada = 2;
+}
+
+message PideTrabajo {
+  string nodo = 1;
+  map<string, int32> cupos_libres = 2;
+}
+message Asignacion {
+  bool hay_trabajo = 1;
+  string job_id = 2;
+  string modelo = 3;
+  string config_json = 4;
+  int32 semilla = 5;
+  string version_datos = 6;
+  int32 plazo_s = 7;
+  int32 intento = 8;                  // "ficha" de la asignación: solo vale el intento vigente
+}
+
+message Progreso {
+  string job_id = 1;
+  string nodo = 2;
+  int32 intento = 3;
+  int32 epoca = 4;
+  int32 total_epocas = 5;
+  double perdida = 6;
+  string extra_json = 7;
+}
+
+message Checkpoint {
+  string job_id = 1;
+  string nodo = 2;
+  int32 intento = 3;
+  int32 epoca = 4;
+  bytes datos = 5;                    // vacío = no hay checkpoint
+}
+
+message ResultadoNodo {
+  string job_id = 1;
+  string nodo = 2;
+  int32 intento = 3;
+  string metricas_json = 4;
+  bytes modelo = 5;
+  string formato_modelo = 6;
+  double segundos_entrenamiento = 7;
+}
+
+message FalloNodo {
+  string job_id = 1;
+  string nodo = 2;
+  int32 intento = 3;
+  string error = 4;
+}

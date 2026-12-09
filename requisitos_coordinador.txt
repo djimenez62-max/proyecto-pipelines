@@ -1,0 +1,4 @@
+# Imagen del COORDINADOR (también corre el dashboard y las herramientas): sin torch.
+grpcio==1.85.4
+grpcio-tools==1.85.4
+protobuf==7.36.1

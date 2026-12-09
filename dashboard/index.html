@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pipelines distribuidos · dashboard</title>
+<style>
+  :root { --fondo:#0f1419; --panel:#171e26; --borde:#263241; --texto:#d9e1ea; --tenue:#7d8b9b;
+          --lineal:#4aa3ff; --mlp:#b07cff; --cnn:#ffb347; --ok:#3ecf8e; --mal:#ff5d5d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.4 system-ui, "Segoe UI", sans-serif; background:var(--fondo); color:var(--texto); }
+  header { display:flex; align-items:center; gap:18px; padding:14px 22px; border-bottom:1px solid var(--borde); }
+  h1 { font-size:17px; margin:0; font-weight:600; }
+  h2 { font-size:13px; margin:0 0 10px; color:var(--tenue); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+  .punto { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px; }
+  main { padding:16px 22px; display:grid; gap:16px; grid-template-columns: 1fr 1fr; }
+  section { background:var(--panel); border:1px solid var(--borde); border-radius:8px; padding:14px; }
+  .ancho { grid-column: 1 / -1; }
+  .kpis { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+  .kpi { background:var(--panel); border:1px solid var(--borde); border-radius:8px; padding:10px 14px; }
+  .kpi b { display:block; font-size:24px; font-variant-numeric:tabular-nums; }
+  .kpi span { color:var(--tenue); font-size:12px; }
+  .nodos { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+  .nodo { border:1px solid var(--borde); border-radius:6px; padding:10px; }
+  .nodo.caido { border-color:var(--mal); background:#2a1518; }
+  .chip { font-size:11px; padding:1px 7px; border-radius:10px; border:1px solid var(--borde); color:var(--tenue); margin-left:4px; }
+  .barra { height:6px; background:#0b0f14; border-radius:3px; overflow:hidden; margin:3px 0 7px; }
+  .barra i { display:block; height:100%; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size:12px; }
+  .tenue { color:var(--tenue); }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--borde); }
+  th { color:var(--tenue); font-weight:500; }
+  tr.sel, tbody tr:hover { background:#1e2833; cursor:pointer; }
+  .scroll { max-height:320px; overflow:auto; }
+  .leyenda span { margin-right:14px; font-size:12px; color:var(--tenue); }
+  .leyenda i { display:inline-block; width:12px; height:8px; margin-right:5px; border-radius:2px; }
+  #eventos div { padding:2px 0; border-bottom:1px solid #1d2630; font-size:12px; }
+  svg text { fill:var(--tenue); font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Servidor distribuido de pipelines</h1>
+  <span id="conexion" class="tenue"><span class="punto"></span>conectando…</span>
+  <span class="tenue" id="datos"></span>
+  <span style="margin-left:auto" id="lote" class="tenue"></span>
+</header>
+<main>
+  <div class="kpis ancho" id="kpis"></div>
+
+  <section class="ancho"><h2>Nodos</h2><div class="nodos" id="nodos"></div></section>
+
+  <section class="ancho">
+    <h2>Línea de tiempo por nodo (inicio y fin de cada trabajo)</h2>
+    <div class="leyenda">
+      <span><i style="background:var(--lineal)"></i>lineal</span>
+      <span><i style="background:var(--mlp)"></i>MLP</span>
+      <span><i style="background:var(--cnn)"></i>CNN</span>
+      <span><i style="background:var(--mal)"></i>interrumpido (nodo caído / plazo / fallo)</span>
+    </div>
+    <svg id="gantt" width="100%" height="120"></svg>
+  </section>
+
+  <section>
+    <h2>Avance del trabajo seleccionado</h2>
+    <div id="detalle" class="tenue">Haz clic en un trabajo de la tabla o de la línea de tiempo.</div>
+    <svg id="curva" width="100%" height="200"></svg>
+  </section>
+
+  <section>
+    <h2>Eventos</h2>
+    <div id="eventos" class="scroll mono"></div>
+  </section>
+
+  <section class="ancho">
+    <h2>Trabajos</h2>
+    <div class="scroll">
+      <table><thead><tr><th>job_id</th><th>modelo</th><th>estado</th><th>nodo</th><th>intento</th>
+        <th>avance</th><th>pérdida</th><th>métrica (validación)</th><th>duración</th></tr></thead>
+        <tbody id="tabla"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<script>
+const COLOR = {lineal: "var(--lineal)", mlp: "var(--mlp)", cnn: "var(--cnn)"};
+let foto = null, seleccionado = null;
+const listaEventos = [];
+
+const hora = ts => ts ? new Date(ts * 1000).toLocaleTimeString() : "—";
+const dur = s => s < 60 ? `${s.toFixed(1)} s` : `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function metrica(t) {
+  const v = t.metricas && t.metricas.val;
+  if (!v) return "—";
+  return t.modelo === "cnn" ? `exactitud ${(v.exactitud * 100).toFixed(1)}%`
+                            : `RMSE ${v.rmse.toFixed(2)} · R² ${v.r2.toFixed(3)}`;
+}
+
+function describirEvento(e) {
+  const d = e.datos;
+  switch (e.tipo) {
+    case "nodo_arriba": return `Nodo ${d.nodo} conectado`;
+    case "nodo_caido": return `⚠ Nodo ${d.nodo} CAÍDO (sin latidos)`;
+    case "trabajo_nuevo": return `Nuevo ${d.modelo} ${d.job_id}`;
+    case "trabajo_asignado": return `${d.job_id} → ${d.nodo} (intento ${d.intento})`;
+    case "trabajo_reasignado": return `↻ ${d.job_id} reasignado desde ${d.desde} (${d.motivo})`;
+    case "trabajo_terminado": return `✓ ${d.job_id} terminado en ${d.nodo} (${dur(d.segundos)})`;
+    case "trabajo_fallido": return `✗ ${d.job_id} FALLIDO: ${d.error}`;
+    case "duplicado_descartado": return `Resultado duplicado de ${d.job_id} descartado (${d.motivo})`;
+    case "breaker": return `Circuit breaker de ${d.nodo}: ${d.estado}`;
+    case "reinicio": return "Cola reiniciada";
+    default: return e.tipo;
+  }
+}
+
+function pintarKpis() {
+  const c = foto.conteo, s = foto.stats;
+  const datos = [["Pendientes", c.PENDIENTE], ["Corriendo", c.CORRIENDO], ["Terminados", c.TERMINADO],
+                 ["Fallidos", c.FALLIDO], ["Reasignaciones", s.reasignaciones],
+                 ["Duplicados descartados", s.duplicados_descartados]];
+  document.getElementById("kpis").innerHTML =
+    datos.map(([n, v]) => `<div class="kpi"><b>${v}</b><span>${n}</span></div>`).join("");
+}
+
+function pintarNodos() {
+  const porJob = Object.fromEntries(foto.trabajos.map(t => [t.job_id, t]));
+  document.getElementById("nodos").innerHTML = foto.nodos.map(n => {
+    const estado = !n.vivo ? `<b style="color:var(--mal)">CAÍDO</b>` :
+                   n.listo ? `<b style="color:var(--ok)">VIVO</b>` : `<b style="color:var(--cnn)">NO LISTO</b>`;
+    const trabajos = n.vivo ? n.corriendo.map(j => porJob[j]).filter(Boolean).map(t => {
+      const p = t.progreso || {}, pct = p.total_epocas ? 100 * p.epoca / p.total_epocas : 5;
+      return `<div class="mono">${t.job_id} <span class="tenue">${t.modelo} ${p.epoca ? `ép ${p.epoca}/${p.total_epocas}` : ""}</span></div>
+              <div class="barra"><i style="width:${pct}%;background:${COLOR[t.modelo]}"></i></div>`;
+    }).join("") : "";
+    return `<div class="nodo ${n.vivo ? "" : "caido"}">
+      <div><b>${esc(n.nodo)}</b> ${estado}<span class="chip">breaker ${n.breaker}</span></div>
+      <div class="tenue" style="margin:4px 0 8px">terminados ${n.terminados} · fallos ${n.fallos} · arranque ${n.segundos_arranque.toFixed(1)} s
+        ${n.motivo_no_listo ? `<br><span style="color:var(--cnn)">${esc(n.motivo_no_listo)}</span>` : ""}</div>
+      ${trabajos || `<div class="tenue">sin trabajos</div>`}</div>`;
+  }).join("") || `<div class="tenue">Ningún nodo conectado.</div>`;
+}
+
+function pintarLote() {
+  const tramos = foto.trabajos.flatMap(t => t.historial);
+  if (!tramos.length) { document.getElementById("lote").textContent = "sin ejecución"; return null; }
+  const ini = Math.min(...tramos.map(h => h.inicio));
+  const activo = foto.conteo.PENDIENTE + foto.conteo.CORRIENDO > 0;
+  const fin = activo ? foto.ahora : Math.max(...tramos.map(h => h.fin || foto.ahora));
+  document.getElementById("lote").innerHTML =
+    `Inicio de ejecución <b>${hora(ini)}</b> · Fin <b>${activo ? "en curso" : hora(fin)}</b> · Duración <b>${dur(fin - ini)}</b>`;
+  return [ini, fin, activo];
+}
+
+function pintarGantt(rango) {
+  const svg = document.getElementById("gantt");
+  if (!rango) { svg.innerHTML = ""; return; }
+  const [ini, fin, activo] = rango;
+  const nodos = foto.nodos.map(n => n.nodo);
+  for (const t of foto.trabajos) for (const h of t.historial) if (!nodos.includes(h.nodo)) nodos.push(h.nodo);
+  const W = svg.clientWidth || 1000, izq = 130, fila = 26, alto = 30 + nodos.length * fila;
+  svg.setAttribute("height", alto);
+  const x = ts => izq + (W - izq - 10) * (ts - ini) / Math.max(fin - ini, 1);
+  let s = "";
+  for (let k = 0; k <= 5; k++) {           // eje de tiempo
+    const ts = ini + (fin - ini) * k / 5;
+    s += `<line x1="${x(ts)}" x2="${x(ts)}" y1="18" y2="${alto}" stroke="#263241"/>
+          <text x="${x(ts)}" y="12" text-anchor="middle">${hora(ts)}</text>`;
+  }
+  nodos.forEach((n, i) => {
+    const vivo = (foto.nodos.find(m => m.nodo === n) || {}).vivo;
+    s += `<text x="4" y="${34 + i * fila}" style="fill:${vivo ? "var(--texto)" : "var(--mal)"}">${esc(n)}</text>`;
+  });
+  for (const t of foto.trabajos) for (const h of t.historial) {
+    const i = nodos.indexOf(h.nodo), y = 22 + i * fila;
+    const x0 = x(h.inicio), x1 = x(h.fin || foto.ahora), interrumpido = h.tipo && h.tipo !== "terminado";
+    const titulo = `${t.job_id} (${t.modelo}) intento ${h.intento}\ninicio ${hora(h.inicio)} · fin ${h.fin ? hora(h.fin) : "en curso"}` +
+                   `\nduración ${dur((h.fin || foto.ahora) - h.inicio)}${h.tipo ? "\n" + h.tipo : ""}`;
+    s += `<rect x="${x0}" y="${y}" width="${Math.max(x1 - x0, 2)}" height="${fila - 8}" rx="2"
+           fill="${interrumpido ? "var(--mal)" : COLOR[t.modelo]}" opacity="${h.fin ? 0.9 : 0.55}"
+           stroke="${t.job_id === seleccionado ? "#fff" : "none"}" onclick="seleccionar('${t.job_id}')">
+           <title>${titulo}</title></rect>`;
+  }
+  s += `<line x1="${x(ini)}" x2="${x(ini)}" y1="18" y2="${alto}" stroke="var(--ok)" stroke-width="2"/>`;
+  if (!activo) s += `<line x1="${x(fin)}" x2="${x(fin)}" y1="18" y2="${alto}" stroke="var(--ok)" stroke-width="2"/>`;
+  svg.innerHTML = s;
+}
+
+function pintarTabla() {
+  document.getElementById("tabla").innerHTML = foto.trabajos.slice().reverse().map(t => {
+    const p = t.progreso || {};
+    const d = t.fin ? dur(t.fin - t.inicio) : (t.inicio ? dur(foto.ahora - t.inicio) + "…" : "—");
+    return `<tr class="${t.job_id === seleccionado ? "sel" : ""}" onclick="seleccionar('${t.job_id}')">
+      <td class="mono">${t.job_id}</td><td style="color:${COLOR[t.modelo]}">${t.modelo}</td>
+      <td>${t.estado}</td><td>${esc(t.nodo || "—")}</td><td>${t.intento}${t.reasignaciones ? " ↻" : ""}</td>
+      <td>${p.epoca ? `${p.epoca}/${p.total_epocas}` : "—"}</td>
+      <td>${p.perdida != null ? p.perdida.toFixed(4) : "—"}</td><td>${metrica(t)}</td><td>${d}</td></tr>`;
+  }).join("");
+}
+
+function pintarCurva() {
+  const svg = document.getElementById("curva"), t = foto.trabajos.find(x => x.job_id === seleccionado);
+  if (!t) { svg.innerHTML = ""; return; }
+  document.getElementById("detalle").innerHTML =
+    `<span class="mono">${t.job_id}</span> · ${t.modelo} · ${t.estado} · <span class="mono">${esc(JSON.stringify(t.config))}</span><br>${metrica(t)}`;
+  const pts = t.curva || [];
+  const W = svg.clientWidth || 500, H = 200, m = 36;
+  if (pts.length < 2) { svg.innerHTML = `<text x="10" y="30">Todavía no hay épocas suficientes para la curva.</text>`; return; }
+  const maxE = Math.max(...pts.map(p => p[0])), maxP = Math.max(...pts.map(p => p[1])), minP = Math.min(...pts.map(p => p[1]));
+  const x = e => m + (W - m - 10) * (e - 1) / Math.max(maxE - 1, 1);
+  const y = p => 10 + (H - m - 10) * (maxP - p) / Math.max(maxP - minP, 1e-9);
+  svg.innerHTML = `<polyline fill="none" stroke="${COLOR[t.modelo]}" stroke-width="2"
+      points="${pts.map(p => `${x(p[0])},${y(p[1])}`).join(" ")}"/>` +
+    pts.map(p => `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="2.5" fill="${COLOR[t.modelo]}"/>`).join("") +
+    `<text x="${m}" y="${H - 8}">época 1</text><text x="${W - 60}" y="${H - 8}">época ${maxE}</text>
+     <text x="2" y="14">${maxP.toFixed(3)}</text><text x="2" y="${H - m}">${minP.toFixed(3)}</text>`;
+}
+
+function seleccionar(j) { seleccionado = j; if (foto) pintarTodo(); }
+
+function pintarTodo() {
+  pintarKpis(); pintarNodos(); pintarGantt(pintarLote()); pintarTabla(); pintarCurva();
+  document.getElementById("datos").textContent = foto.version_datos ? `datos ${foto.version_datos}` : "";
+}
+
+const fuente = new EventSource("/flujo");
+fuente.onmessage = ev => {
+  const msg = JSON.parse(ev.data);
+  const c = document.getElementById("conexion");
+  c.innerHTML = `<span class="punto" style="background:${msg.conectado ? "var(--ok)" : "var(--mal)"}"></span>` +
+                (msg.conectado ? "coordinador conectado" : "sin conexión con el coordinador");
+  for (const e of msg.eventos) {
+    if (e.tipo === "progreso") continue;
+    listaEventos.unshift(`<div><span class="tenue">${hora(e.ts)}</span> ${esc(describirEvento(e))}</div>`);
+  }
+  listaEventos.length = Math.min(listaEventos.length, 80);
+  document.getElementById("eventos").innerHTML = listaEventos.join("");
+  if (msg.foto) { foto = msg.foto; pintarTodo(); }
+};
+</script>
+</body>
+</html>

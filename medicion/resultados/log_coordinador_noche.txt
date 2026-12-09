@@ -1,0 +1,18 @@
+﻿coordinador-1  | 2026-12-08 05:09:09,334 [coordinador] Escuchando en :50051 | estado en /estado | versi├│n de datos: 1c5d4d52b75e61d6
+coordinador-1  | 2026-12-08 05:09:19,453 [coordinador] Nodo laptop-84a7b5 conectado (listo=True )
+coordinador-1  | 2026-12-08 05:09:19,524 [coordinador] Nodo laptop-c0ded7 conectado (listo=True )
+coordinador-1  | 2026-12-08 05:30:19,516 [coordinador] Nodo laptop-84a7b5 CA├ìDO (10s sin latido)
+coordinador-1  | 2026-12-08 05:30:19,524 [coordinador] Nodo laptop-c0ded7 CA├ìDO (10s sin latido)
+coordinador-1  | 2026-12-08 05:30:23,627 [coordinador] Nodo laptop-aa9ec8 conectado (listo=True )
+coordinador-1  | 2026-12-08 06:40:05,520 [coordinador] Cola reiniciada (medici├│n)
+coordinador-1  | 2026-12-08 06:40:05,610 [coordinador] Petici├│n 80a47fa48d60 (lineal): 8 nuevos, 0 ya exist├¡an
+coordinador-1  | 2026-12-08 06:40:05,722 [coordinador] Petici├│n ea39936aa477 (mlp): 18 nuevos, 0 ya exist├¡an
+coordinador-1  | 2026-12-08 06:40:05,775 [coordinador] Petici├│n f508004ffb57 (cnn): 8 nuevos, 0 ya exist├¡an
+coordinador-1  | 2026-12-08 07:02:57,478 [coordinador] Cola reiniciada (medici├│n)
+coordinador-1  | 2026-12-08 07:02:57,540 [coordinador] Petici├│n 80a47fa48d60 (lineal): 8 nuevos, 0 ya exist├¡an
+coordinador-1  | 2026-12-08 07:02:57,656 [coordinador] Petici├│n ea39936aa477 (mlp): 18 nuevos, 0 ya exist├¡an
+coordinador-1  | 2026-12-08 07:02:57,709 [coordinador] Petici├│n f508004ffb57 (cnn): 8 nuevos, 0 ya exist├¡an
+coordinador-1  | 2026-12-08 07:25:58,349 [coordinador] Cola reiniciada (medici├│n)
+coordinador-1  | 2026-12-08 07:25:58,402 [coordinador] Petici├│n 80a47fa48d60 (lineal): 8 nuevos, 0 ya exist├¡an
+coordinador-1  | 2026-12-08 07:25:58,506 [coordinador] Petici├│n ea39936aa477 (mlp): 18 nuevos, 0 ya exist├¡an
+coordinador-1  | 2026-12-08 07:25:58,557 [coordinador] Petici├│n f508004ffb57 (cnn): 8 nuevos, 0 ya exist├¡an

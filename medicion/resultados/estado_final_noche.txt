@@ -1,0 +1,5 @@
+﻿Trabajos: {'PENDIENTE': 0, 'CORRIENDO': 0, 'TERMINADO': 34, 'FALLIDO': 0} | stats: {'envios': 3, 'envios_repetidos': 0, 'reasignaciones': 0, 'duplicados_descartados': 0}
+Versi├│n de datos: 1c5d4d52b75e61d6
+  laptop-84a7b5      CA├ìDO listo=False corre=0 terminados=0 breaker=CERRADO 
+  laptop-c0ded7      CA├ìDO listo=False corre=0 terminados=0 breaker=CERRADO 
+  laptop-aa9ec8      VIVO  listo=True corre=0 terminados=102 breaker=CERRADO 

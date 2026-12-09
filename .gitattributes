@@ -1,0 +1,5 @@
+# Saltos de línea Unix para todo el código (Windows no los convierte al clonar)
+* text=auto eol=lf
+*.npy binary
+*.zip binary
+*.png binary

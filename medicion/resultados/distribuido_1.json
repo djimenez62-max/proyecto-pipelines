@@ -1,0 +1,103 @@
+{
+  "corridas": [
+    {
+      "nodos": [
+        "laptop-aa9ec8"
+      ],
+      "arranque_s": 8.47986364364624,
+      "ejecucion_s": 1371.2379367351532,
+      "total_s": 1379.7178003787994,
+      "fallidos": 0,
+      "reasignaciones": 0,
+      "por_nodo": {
+        "laptop-aa9ec8": 34
+      },
+      "metricas_vs_base": {
+        "mlp": {
+          "n": 18,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        },
+        "cnn": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        },
+        "lineal": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        }
+      }
+    },
+    {
+      "nodos": [
+        "laptop-aa9ec8"
+      ],
+      "arranque_s": 8.47986364364624,
+      "ejecucion_s": 1380.2384371757507,
+      "total_s": 1388.718300819397,
+      "fallidos": 0,
+      "reasignaciones": 0,
+      "por_nodo": {
+        "laptop-aa9ec8": 34
+      },
+      "metricas_vs_base": {
+        "mlp": {
+          "n": 18,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        },
+        "cnn": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        },
+        "lineal": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        }
+      }
+    },
+    {
+      "nodos": [
+        "laptop-aa9ec8"
+      ],
+      "arranque_s": 8.47986364364624,
+      "ejecucion_s": 1374.9774973392487,
+      "total_s": 1383.457360982895,
+      "fallidos": 0,
+      "reasignaciones": 0,
+      "por_nodo": {
+        "laptop-aa9ec8": 34
+      },
+      "metricas_vs_base": {
+        "mlp": {
+          "n": 18,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        },
+        "cnn": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        },
+        "lineal": {
+          "n": 8,
+          "faltan": 0,
+          "max_dif": 0.0,
+          "coincide": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "EXP3",
+  "titulo": "Profundidad de la CNN",
+  "hipotesis": "(propuesta, el equipo puede cambiarla) Una tercera capa convolucional mejora la exactitud con imágenes de 64x64, porque cada capa ve una región más grande del recorte, pero tarda más en entrenar.",
+  "variables": "recortes de cámara 32x32 y 64x64",
+  "peticiones": [
+    {"modelo": "cnn", "config": {"filtros": 16, "tasa": 0.003, "epocas": 8}, "grid": {"capas_conv": [2, 3], "tam_imagen": [64]}, "semilla": 42}
+  ]
+}

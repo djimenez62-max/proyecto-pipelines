@@ -1,0 +1,206 @@
+﻿nodo-1  | 2026-12-08 05:30:23,611 [nodo] Nodo laptop-aa9ec8 -> host.docker.internal:50051 | listo=True  | datos=1c5d4d52b75e61d6 | arranque 8.5s | cupos={'lineal': 4, 'mlp': 3, 'cnn': 2}
+nodo-1  | 2026-12-08 06:40:06,575 [nodo] Inicia 0fe8b8f0f7968bf3 (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 06:40:06,595 [nodo] Inicia 018a154077c33811 (mlp, intento 1) {"capas": [32], "tasa": 0.003, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:06,597 [nodo] Inicia 1f5362bf23dcb77f (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 06:40:06,626 [nodo] Inicia 26577c6483062a41 (mlp, intento 1) {"capas": [32], "tasa": 0.001, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:12,262 [nodo] Termin├│ 26577c6483062a41 en 5.5s
+nodo-1  | 2026-12-08 06:40:12,364 [nodo] Termin├│ 018a154077c33811 en 5.7s
+nodo-1  | 2026-12-08 06:40:14,062 [nodo] Inicia 45e534d75bd1401d (mlp, intento 1) {"capas": [32], "tasa": 0.01, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:14,612 [nodo] Inicia 8be43c94a7cbebf5 (mlp, intento 1) {"capas": [32], "tasa": 0.001, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:19,656 [nodo] Termin├│ 45e534d75bd1401d en 5.5s
+nodo-1  | 2026-12-08 06:40:21,674 [nodo] Termin├│ 8be43c94a7cbebf5 en 7.0s
+nodo-1  | 2026-12-08 06:40:21,698 [nodo] Inicia 3e9bac4fe3bbc8dc (mlp, intento 1) {"capas": [32], "tasa": 0.003, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:23,768 [nodo] Inicia c684a17a0d989cb4 (mlp, intento 1) {"capas": [32], "tasa": 0.01, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:28,806 [nodo] Termin├│ 3e9bac4fe3bbc8dc en 7.0s
+nodo-1  | 2026-12-08 06:40:30,823 [nodo] Termin├│ c684a17a0d989cb4 en 7.0s
+nodo-1  | 2026-12-08 06:40:31,268 [nodo] Inicia 5cec68b80ea46304 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.001, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:32,767 [nodo] Inicia bd528358aaaa7fe1 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.003, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:37,219 [nodo] Termin├│ 5cec68b80ea46304 en 5.9s
+nodo-1  | 2026-12-08 06:40:38,814 [nodo] Termin├│ bd528358aaaa7fe1 en 6.0s
+nodo-1  | 2026-12-08 06:40:39,324 [nodo] Inicia 768d3100c0c611cd (mlp, intento 1) {"capas": [64, 32], "tasa": 0.01, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:40,784 [nodo] Inicia 5e30b6072ace1d09 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.001, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:45,471 [nodo] Termin├│ 768d3100c0c611cd en 6.1s
+nodo-1  | 2026-12-08 06:40:47,898 [nodo] Inicia 58be2658fbf9c795 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.003, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:48,705 [nodo] Termin├│ 5e30b6072ace1d09 en 7.8s
+nodo-1  | 2026-12-08 06:40:50,863 [nodo] Inicia f10224e057eae7d6 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.01, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:55,945 [nodo] Termin├│ 58be2658fbf9c795 en 8.0s
+nodo-1  | 2026-12-08 06:40:58,402 [nodo] Inicia 07e6fde89ca037dd (mlp, intento 1) {"capas": [128, 64], "tasa": 0.001, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:40:58,901 [nodo] Termin├│ f10224e057eae7d6 en 8.0s
+nodo-1  | 2026-12-08 06:41:00,883 [nodo] Inicia 2b6b2278fe38b8cd (mlp, intento 1) {"capas": [128, 64], "tasa": 0.003, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:41:04,885 [nodo] Termin├│ 07e6fde89ca037dd en 6.4s
+nodo-1  | 2026-12-08 06:41:06,946 [nodo] Inicia 1672d9637838067a (mlp, intento 1) {"capas": [128, 64], "tasa": 0.01, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:41:07,392 [nodo] Termin├│ 2b6b2278fe38b8cd en 6.4s
+nodo-1  | 2026-12-08 06:41:09,449 [nodo] Inicia ab18b68dc65ec030 (mlp, intento 1) {"capas": [128, 64], "tasa": 0.001, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:41:13,571 [nodo] Termin├│ 1672d9637838067a en 6.5s
+nodo-1  | 2026-12-08 06:41:15,936 [nodo] Inicia 716f211391bf8dad (mlp, intento 1) {"capas": [128, 64], "tasa": 0.003, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:41:16,186 [nodo] Termin├│ 1f5362bf23dcb77f en 69.5s
+nodo-1  | 2026-12-08 06:41:17,894 [nodo] Termin├│ 0fe8b8f0f7968bf3 en 71.2s
+nodo-1  | 2026-12-08 06:41:18,017 [nodo] Termin├│ ab18b68dc65ec030 en 8.5s
+nodo-1  | 2026-12-08 06:41:18,420 [nodo] Inicia cae5c50ec18520de (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 06:41:19,908 [nodo] Inicia 906bc71ef9979600 (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 06:41:19,942 [nodo] Inicia 9868e757902c533f (mlp, intento 1) {"capas": [128, 64], "tasa": 0.01, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 06:41:24,560 [nodo] Termin├│ 716f211391bf8dad en 8.5s
+nodo-1  | 2026-12-08 06:41:27,093 [nodo] Inicia 67250a19c9c160db (lineal, intento 1) {"tipo": "ridge", "alpha": 0.01, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 06:41:28,932 [nodo] Termin├│ 67250a19c9c160db en 1.8s
+nodo-1  | 2026-12-08 06:41:29,058 [nodo] Termin├│ 9868e757902c533f en 9.0s
+nodo-1  | 2026-12-08 06:41:30,556 [nodo] Inicia e4cd395249e5d53a (lineal, intento 1) {"tipo": "lasso", "alpha": 0.01, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 06:41:31,572 [nodo] Inicia 2a72185dbd96bdb7 (lineal, intento 1) {"tipo": "ridge", "alpha": 0.1, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 06:41:33,263 [nodo] Termin├│ e4cd395249e5d53a en 2.6s
+nodo-1  | 2026-12-08 06:41:33,345 [nodo] Termin├│ 2a72185dbd96bdb7 en 1.7s
+nodo-1  | 2026-12-08 06:41:34,595 [nodo] Inicia e6b70c64f47237e7 (lineal, intento 1) {"tipo": "lasso", "alpha": 0.1, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 06:41:34,643 [nodo] Inicia c1a81417daf32acf (lineal, intento 1) {"tipo": "ridge", "alpha": 1.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 06:41:36,369 [nodo] Termin├│ c1a81417daf32acf en 1.6s
+nodo-1  | 2026-12-08 06:41:36,482 [nodo] Termin├│ e6b70c64f47237e7 en 1.8s
+nodo-1  | 2026-12-08 06:41:37,639 [nodo] Inicia d005403ea664d571 (lineal, intento 1) {"tipo": "lasso", "alpha": 1.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 06:41:37,705 [nodo] Inicia 11850707bcd43f86 (lineal, intento 1) {"tipo": "ridge", "alpha": 10.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 06:41:39,259 [nodo] Termin├│ d005403ea664d571 en 1.5s
+nodo-1  | 2026-12-08 06:41:39,328 [nodo] Termin├│ 11850707bcd43f86 en 1.5s
+nodo-1  | 2026-12-08 06:41:40,584 [nodo] Inicia 37ca015ec91694cd (lineal, intento 1) {"tipo": "lasso", "alpha": 10.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 06:41:42,144 [nodo] Termin├│ 37ca015ec91694cd en 1.5s
+nodo-1  | 2026-12-08 06:45:59,320 [nodo] Termin├│ 906bc71ef9979600 en 279.3s
+nodo-1  | 2026-12-08 06:46:01,066 [nodo] Inicia 3c824886bde43289 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 06:46:08,670 [nodo] Termin├│ cae5c50ec18520de en 290.2s
+nodo-1  | 2026-12-08 06:46:10,726 [nodo] Inicia f7e64c2ff868b788 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 06:48:13,186 [nodo] Termin├│ 3c824886bde43289 en 132.0s
+nodo-1  | 2026-12-08 06:48:14,854 [nodo] Inicia 81158135b19fd8a2 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 06:48:33,069 [nodo] Termin├│ f7e64c2ff868b788 en 142.3s
+nodo-1  | 2026-12-08 06:48:35,135 [nodo] Inicia 0f82c6037db95ed9 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 07:02:55,015 [nodo] Termin├│ 0f82c6037db95ed9 en 859.8s
+nodo-1  | 2026-12-08 07:02:56,652 [nodo] Termin├│ 81158135b19fd8a2 en 881.7s
+nodo-1  | 2026-12-08 07:02:58,632 [nodo] Inicia 1f5362bf23dcb77f (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 07:02:58,632 [nodo] Inicia 0fe8b8f0f7968bf3 (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 07:02:58,686 [nodo] Inicia 26577c6483062a41 (mlp, intento 1) {"capas": [32], "tasa": 0.001, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:02:58,691 [nodo] Inicia 018a154077c33811 (mlp, intento 1) {"capas": [32], "tasa": 0.003, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:04,231 [nodo] Termin├│ 26577c6483062a41 en 5.5s
+nodo-1  | 2026-12-08 07:03:04,310 [nodo] Termin├│ 018a154077c33811 en 5.5s
+nodo-1  | 2026-12-08 07:03:06,241 [nodo] Inicia 45e534d75bd1401d (mlp, intento 1) {"capas": [32], "tasa": 0.01, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:06,269 [nodo] Inicia 8be43c94a7cbebf5 (mlp, intento 1) {"capas": [32], "tasa": 0.001, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:11,850 [nodo] Termin├│ 45e534d75bd1401d en 5.5s
+nodo-1  | 2026-12-08 07:03:13,433 [nodo] Termin├│ 8be43c94a7cbebf5 en 7.1s
+nodo-1  | 2026-12-08 07:03:13,830 [nodo] Inicia 3e9bac4fe3bbc8dc (mlp, intento 1) {"capas": [32], "tasa": 0.003, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:15,875 [nodo] Inicia c684a17a0d989cb4 (mlp, intento 1) {"capas": [32], "tasa": 0.01, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:20,933 [nodo] Termin├│ 3e9bac4fe3bbc8dc en 7.0s
+nodo-1  | 2026-12-08 07:03:23,002 [nodo] Termin├│ c684a17a0d989cb4 en 7.0s
+nodo-1  | 2026-12-08 07:03:23,381 [nodo] Inicia 5cec68b80ea46304 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.001, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:25,379 [nodo] Inicia bd528358aaaa7fe1 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.003, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:29,535 [nodo] Termin├│ 5cec68b80ea46304 en 6.1s
+nodo-1  | 2026-12-08 07:03:31,453 [nodo] Termin├│ bd528358aaaa7fe1 en 6.0s
+nodo-1  | 2026-12-08 07:03:31,911 [nodo] Inicia 768d3100c0c611cd (mlp, intento 1) {"capas": [64, 32], "tasa": 0.01, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:33,412 [nodo] Inicia 5e30b6072ace1d09 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.001, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:37,998 [nodo] Termin├│ 768d3100c0c611cd en 6.0s
+nodo-1  | 2026-12-08 07:03:39,986 [nodo] Inicia 58be2658fbf9c795 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.003, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:41,269 [nodo] Termin├│ 5e30b6072ace1d09 en 7.8s
+nodo-1  | 2026-12-08 07:03:43,432 [nodo] Inicia f10224e057eae7d6 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.01, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:47,746 [nodo] Termin├│ 58be2658fbf9c795 en 7.7s
+nodo-1  | 2026-12-08 07:03:50,025 [nodo] Inicia 07e6fde89ca037dd (mlp, intento 1) {"capas": [128, 64], "tasa": 0.001, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:51,472 [nodo] Termin├│ f10224e057eae7d6 en 8.0s
+nodo-1  | 2026-12-08 07:03:53,507 [nodo] Inicia 2b6b2278fe38b8cd (mlp, intento 1) {"capas": [128, 64], "tasa": 0.003, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:03:56,618 [nodo] Termin├│ 07e6fde89ca037dd en 6.5s
+nodo-1  | 2026-12-08 07:03:58,526 [nodo] Inicia 1672d9637838067a (mlp, intento 1) {"capas": [128, 64], "tasa": 0.01, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:04:00,009 [nodo] Termin├│ 2b6b2278fe38b8cd en 6.4s
+nodo-1  | 2026-12-08 07:04:02,038 [nodo] Inicia ab18b68dc65ec030 (mlp, intento 1) {"capas": [128, 64], "tasa": 0.001, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:04:05,137 [nodo] Termin├│ 1672d9637838067a en 6.5s
+nodo-1  | 2026-12-08 07:04:07,585 [nodo] Inicia 716f211391bf8dad (mlp, intento 1) {"capas": [128, 64], "tasa": 0.003, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:04:08,955 [nodo] Termin├│ 1f5362bf23dcb77f en 70.2s
+nodo-1  | 2026-12-08 07:04:10,541 [nodo] Termin├│ 0fe8b8f0f7968bf3 en 71.8s
+nodo-1  | 2026-12-08 07:04:10,662 [nodo] Termin├│ ab18b68dc65ec030 en 8.5s
+nodo-1  | 2026-12-08 07:04:11,038 [nodo] Inicia cae5c50ec18520de (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 07:04:12,522 [nodo] Inicia 906bc71ef9979600 (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 07:04:12,532 [nodo] Inicia 9868e757902c533f (mlp, intento 1) {"capas": [128, 64], "tasa": 0.01, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:04:15,886 [nodo] Termin├│ 716f211391bf8dad en 8.2s
+nodo-1  | 2026-12-08 07:04:18,151 [nodo] Inicia 67250a19c9c160db (lineal, intento 1) {"tipo": "ridge", "alpha": 0.01, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:04:19,952 [nodo] Termin├│ 67250a19c9c160db en 1.7s
+nodo-1  | 2026-12-08 07:04:21,213 [nodo] Inicia e4cd395249e5d53a (lineal, intento 1) {"tipo": "lasso", "alpha": 0.01, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:04:21,351 [nodo] Termin├│ 9868e757902c533f en 8.7s
+nodo-1  | 2026-12-08 07:04:23,776 [nodo] Inicia 2a72185dbd96bdb7 (lineal, intento 1) {"tipo": "ridge", "alpha": 0.1, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:04:24,116 [nodo] Termin├│ e4cd395249e5d53a en 2.8s
+nodo-1  | 2026-12-08 07:04:25,485 [nodo] Termin├│ 2a72185dbd96bdb7 en 1.6s
+nodo-1  | 2026-12-08 07:04:25,748 [nodo] Inicia e6b70c64f47237e7 (lineal, intento 1) {"tipo": "lasso", "alpha": 0.1, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:04:26,837 [nodo] Inicia c1a81417daf32acf (lineal, intento 1) {"tipo": "ridge", "alpha": 1.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:04:27,693 [nodo] Termin├│ e6b70c64f47237e7 en 1.9s
+nodo-1  | 2026-12-08 07:04:28,605 [nodo] Termin├│ c1a81417daf32acf en 1.7s
+nodo-1  | 2026-12-08 07:04:29,338 [nodo] Inicia d005403ea664d571 (lineal, intento 1) {"tipo": "lasso", "alpha": 1.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:04:29,883 [nodo] Inicia 11850707bcd43f86 (lineal, intento 1) {"tipo": "ridge", "alpha": 10.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:04:31,060 [nodo] Termin├│ d005403ea664d571 en 1.6s
+nodo-1  | 2026-12-08 07:04:31,516 [nodo] Termin├│ 11850707bcd43f86 en 1.6s
+nodo-1  | 2026-12-08 07:04:32,289 [nodo] Inicia 37ca015ec91694cd (lineal, intento 1) {"tipo": "lasso", "alpha": 10.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:04:33,807 [nodo] Termin├│ 37ca015ec91694cd en 1.4s
+nodo-1  | 2026-12-08 07:08:50,020 [nodo] Termin├│ 906bc71ef9979600 en 277.4s
+nodo-1  | 2026-12-08 07:08:51,692 [nodo] Inicia 3c824886bde43289 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 07:09:02,776 [nodo] Termin├│ cae5c50ec18520de en 291.7s
+nodo-1  | 2026-12-08 07:09:04,984 [nodo] Inicia f7e64c2ff868b788 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 07:11:04,375 [nodo] Termin├│ 3c824886bde43289 en 132.6s
+nodo-1  | 2026-12-08 07:11:06,466 [nodo] Inicia 81158135b19fd8a2 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 07:11:28,765 [nodo] Termin├│ f7e64c2ff868b788 en 143.7s
+nodo-1  | 2026-12-08 07:11:30,711 [nodo] Inicia 0f82c6037db95ed9 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 07:25:46,681 [nodo] Termin├│ 81158135b19fd8a2 en 880.1s
+nodo-1  | 2026-12-08 07:25:57,702 [nodo] Termin├│ 0f82c6037db95ed9 en 866.9s
+nodo-1  | 2026-12-08 07:25:58,564 [nodo] El coordinador pidi├│ cancelar 0f82c6037db95ed9
+nodo-1  | 2026-12-08 07:25:59,531 [nodo] Inicia 0fe8b8f0f7968bf3 (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 07:25:59,553 [nodo] Inicia 1f5362bf23dcb77f (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 07:25:59,582 [nodo] Inicia 018a154077c33811 (mlp, intento 1) {"capas": [32], "tasa": 0.003, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:25:59,582 [nodo] Inicia 26577c6483062a41 (mlp, intento 1) {"capas": [32], "tasa": 0.001, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:04,978 [nodo] Termin├│ 018a154077c33811 en 5.3s
+nodo-1  | 2026-12-08 07:26:05,062 [nodo] Termin├│ 26577c6483062a41 en 5.4s
+nodo-1  | 2026-12-08 07:26:07,115 [nodo] Inicia 45e534d75bd1401d (mlp, intento 1) {"capas": [32], "tasa": 0.01, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:07,115 [nodo] Inicia 8be43c94a7cbebf5 (mlp, intento 1) {"capas": [32], "tasa": 0.001, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:12,902 [nodo] Termin├│ 45e534d75bd1401d en 5.7s
+nodo-1  | 2026-12-08 07:26:14,170 [nodo] Termin├│ 8be43c94a7cbebf5 en 7.0s
+nodo-1  | 2026-12-08 07:26:15,168 [nodo] Inicia 3e9bac4fe3bbc8dc (mlp, intento 1) {"capas": [32], "tasa": 0.003, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:16,216 [nodo] Inicia c684a17a0d989cb4 (mlp, intento 1) {"capas": [32], "tasa": 0.01, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:22,187 [nodo] Termin├│ 3e9bac4fe3bbc8dc en 6.9s
+nodo-1  | 2026-12-08 07:26:23,287 [nodo] Termin├│ c684a17a0d989cb4 en 7.0s
+nodo-1  | 2026-12-08 07:26:24,224 [nodo] Inicia 5cec68b80ea46304 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.001, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:25,237 [nodo] Inicia bd528358aaaa7fe1 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.003, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:30,467 [nodo] Termin├│ 5cec68b80ea46304 en 6.2s
+nodo-1  | 2026-12-08 07:26:31,356 [nodo] Termin├│ bd528358aaaa7fe1 en 6.0s
+nodo-1  | 2026-12-08 07:26:32,753 [nodo] Inicia 768d3100c0c611cd (mlp, intento 1) {"capas": [64, 32], "tasa": 0.01, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:33,304 [nodo] Inicia 5e30b6072ace1d09 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.001, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:38,912 [nodo] Termin├│ 768d3100c0c611cd en 6.1s
+nodo-1  | 2026-12-08 07:26:40,862 [nodo] Inicia 58be2658fbf9c795 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.003, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:41,392 [nodo] Termin├│ 5e30b6072ace1d09 en 8.0s
+nodo-1  | 2026-12-08 07:26:43,342 [nodo] Inicia f10224e057eae7d6 (mlp, intento 1) {"capas": [64, 32], "tasa": 0.01, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:48,785 [nodo] Termin├│ 58be2658fbf9c795 en 7.8s
+nodo-1  | 2026-12-08 07:26:50,921 [nodo] Inicia 07e6fde89ca037dd (mlp, intento 1) {"capas": [128, 64], "tasa": 0.001, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:51,210 [nodo] Termin├│ f10224e057eae7d6 en 7.8s
+nodo-1  | 2026-12-08 07:26:53,363 [nodo] Inicia 2b6b2278fe38b8cd (mlp, intento 1) {"capas": [128, 64], "tasa": 0.003, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:26:57,524 [nodo] Termin├│ 07e6fde89ca037dd en 6.5s
+nodo-1  | 2026-12-08 07:26:59,964 [nodo] Inicia 1672d9637838067a (mlp, intento 1) {"capas": [128, 64], "tasa": 0.01, "epocas": 20, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:27:00,060 [nodo] Termin├│ 2b6b2278fe38b8cd en 6.6s
+nodo-1  | 2026-12-08 07:27:02,443 [nodo] Inicia ab18b68dc65ec030 (mlp, intento 1) {"capas": [128, 64], "tasa": 0.001, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:27:06,570 [nodo] Termin├│ 1672d9637838067a en 6.5s
+nodo-1  | 2026-12-08 07:27:09,010 [nodo] Inicia 716f211391bf8dad (mlp, intento 1) {"capas": [128, 64], "tasa": 0.003, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:27:09,300 [nodo] Termin├│ 1f5362bf23dcb77f en 69.7s
+nodo-1  | 2026-12-08 07:27:10,646 [nodo] Termin├│ 0fe8b8f0f7968bf3 en 71.0s
+nodo-1  | 2026-12-08 07:27:10,939 [nodo] Termin├│ ab18b68dc65ec030 en 8.4s
+nodo-1  | 2026-12-08 07:27:11,483 [nodo] Inicia cae5c50ec18520de (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 07:27:12,443 [nodo] Inicia 906bc71ef9979600 (cnn, intento 1) {"filtros": 8, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 07:27:12,943 [nodo] Inicia 9868e757902c533f (mlp, intento 1) {"capas": [128, 64], "tasa": 0.01, "epocas": 40, "lote": 256, "objetivo": "puntos_lidar", "normalizar": true}
+nodo-1  | 2026-12-08 07:27:17,045 [nodo] Termin├│ 716f211391bf8dad en 8.0s
+nodo-1  | 2026-12-08 07:27:19,158 [nodo] Inicia 67250a19c9c160db (lineal, intento 1) {"tipo": "ridge", "alpha": 0.01, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:27:21,420 [nodo] Termin├│ 67250a19c9c160db en 2.1s
+nodo-1  | 2026-12-08 07:27:21,944 [nodo] Termin├│ 9868e757902c533f en 8.9s
+nodo-1  | 2026-12-08 07:27:23,168 [nodo] Inicia e4cd395249e5d53a (lineal, intento 1) {"tipo": "lasso", "alpha": 0.01, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:27:24,140 [nodo] Inicia 2a72185dbd96bdb7 (lineal, intento 1) {"tipo": "ridge", "alpha": 0.1, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:27:25,918 [nodo] Termin├│ 2a72185dbd96bdb7 en 1.7s
+nodo-1  | 2026-12-08 07:27:26,012 [nodo] Termin├│ e4cd395249e5d53a en 2.8s
+nodo-1  | 2026-12-08 07:27:27,173 [nodo] Inicia e6b70c64f47237e7 (lineal, intento 1) {"tipo": "lasso", "alpha": 0.1, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:27:27,678 [nodo] Inicia c1a81417daf32acf (lineal, intento 1) {"tipo": "ridge", "alpha": 1.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:27:28,958 [nodo] Termin├│ e6b70c64f47237e7 en 1.7s
+nodo-1  | 2026-12-08 07:27:29,428 [nodo] Termin├│ c1a81417daf32acf en 1.7s
+nodo-1  | 2026-12-08 07:27:30,213 [nodo] Inicia d005403ea664d571 (lineal, intento 1) {"tipo": "lasso", "alpha": 1.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:27:30,717 [nodo] Inicia 11850707bcd43f86 (lineal, intento 1) {"tipo": "ridge", "alpha": 10.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:27:31,937 [nodo] Termin├│ d005403ea664d571 en 1.7s
+nodo-1  | 2026-12-08 07:27:32,389 [nodo] Termin├│ 11850707bcd43f86 en 1.6s
+nodo-1  | 2026-12-08 07:27:33,126 [nodo] Inicia 37ca015ec91694cd (lineal, intento 1) {"tipo": "lasso", "alpha": 10.0, "normalizar": true, "objetivo": "puntos_lidar"}
+nodo-1  | 2026-12-08 07:27:34,691 [nodo] Termin├│ 37ca015ec91694cd en 1.5s
+nodo-1  | 2026-12-08 07:31:53,429 [nodo] Termin├│ 906bc71ef9979600 en 280.9s
+nodo-1  | 2026-12-08 07:31:55,516 [nodo] Inicia 3c824886bde43289 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 07:32:01,555 [nodo] Termin├│ cae5c50ec18520de en 290.0s
+nodo-1  | 2026-12-08 07:32:03,592 [nodo] Inicia f7e64c2ff868b788 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 32, "lote": 64}
+nodo-1  | 2026-12-08 07:34:20,466 [nodo] Termin├│ 3c824886bde43289 en 144.9s
+nodo-1  | 2026-12-08 07:34:22,414 [nodo] Inicia 81158135b19fd8a2 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.001, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 07:34:26,343 [nodo] Termin├│ f7e64c2ff868b788 en 142.7s
+nodo-1  | 2026-12-08 07:34:27,964 [nodo] Inicia 0f82c6037db95ed9 (cnn, intento 1) {"filtros": 16, "capas_conv": 2, "tasa": 0.003, "epocas": 15, "tam_imagen": 64, "lote": 64}
+nodo-1  | 2026-12-08 07:48:44,583 [nodo] Termin├│ 0f82c6037db95ed9 en 856.5s
+nodo-1  | 2026-12-08 07:48:53,055 [nodo] Termin├│ 81158135b19fd8a2 en 870.6s

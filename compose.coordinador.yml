@@ -1,0 +1,48 @@
+# SOLO en la laptop del coordinador:
+#   docker compose -f compose.coordinador.yml up -d --build
+# coordinador  -> gRPC en el puerto 50051 (los nodos de las 4 laptops se conectan aquí)
+# dashboard    -> http://localhost:8090
+# herramientas -> cliente, medición, experimentos y demo (no arranca con "up")
+name: pipelines-coordinador
+
+services:
+  coordinador:
+    build: {context: ., dockerfile: Dockerfile.coordinador}
+    image: pipelines-coordinador
+    ports: ["50051:50051"]
+    environment:
+      GRPC_DNS_RESOLVER: native          # resolvedor DNS del sistema (Docker Desktop en Windows)
+      CARPETA_ESTADO: /estado
+      CARPETA_DATOS: /datos              # solo lee VERSION_DATOS (el hash esperado)
+      NODO_CAIDO_S: ${NODO_CAIDO_S:-10}  # 5 latidos perdidos -> nodo caído
+      PLAZO_LINEAL_S: ${PLAZO_LINEAL_S:-120}
+      PLAZO_MLP_S: ${PLAZO_MLP_S:-900}
+      PLAZO_CNN_S: ${PLAZO_CNN_S:-1800}
+      PERMITIR_REINICIO: "1"             # para repetir mediciones
+    volumes:
+      - ./estado:/estado                 # cola en SQLite + resultados + checkpoints
+      - ./datos_preparados:/datos:ro
+    restart: unless-stopped              # si se cae, Docker lo levanta y recupera la cola
+    cpus: 1.0
+    mem_limit: 1g
+
+  dashboard:
+    image: pipelines-coordinador
+    command: ["python", "dashboard/dashboard.py"]
+    environment: {DIRECCION_COORDINADOR: "coordinador:50051", PUERTO_WEB: "8080", GRPC_DNS_RESOLVER: native}
+    ports: ["${PUERTO_DASHBOARD:-8090}:8080"]
+    healthcheck: {disable: true}         # el health check de la imagen es del coordinador
+    restart: unless-stopped
+    cpus: 0.5                            # aislado (bulkhead): si se satura, no afecta
+    mem_limit: 256m
+
+  herramientas:
+    image: pipelines-coordinador
+    profiles: [herramientas]
+    healthcheck: {disable: true}
+    environment: {DIRECCION_COORDINADOR: "coordinador:50051", GRPC_DNS_RESOLVER: native}
+    volumes:
+      - ./medicion:/app/medicion
+      - ./experimentos:/app/experimentos
+      - ./docs:/app/docs
+    command: ["python", "-m", "cliente.cliente", "estado"]

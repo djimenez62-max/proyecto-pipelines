@@ -1,0 +1,10 @@
+{
+  "id": "EXP2",
+  "titulo": "Otra variable a predecir: la velocidad del objeto",
+  "hipotesis": "(propuesta, el equipo puede cambiarla) La velocidad se predice peor que los puntos de lidar, porque el tamaño, la distancia y la visibilidad dicen poco de qué tan rápido se mueve un objeto; la categoría (peatón contra vehículo) será la variable que más ayude.",
+  "variables": "distancia, tamaño, visibilidad y categoría (objetivo: velocidad)",
+  "peticiones": [
+    {"modelo": "lineal", "config": {"tipo": "ridge", "alpha": 1, "objetivo": "velocidad"}, "semilla": 42},
+    {"modelo": "mlp", "config": {"capas": [64, 32], "tasa": 0.003, "epocas": 30, "objetivo": "velocidad"}, "semilla": 42}
+  ]
+}

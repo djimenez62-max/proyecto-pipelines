@@ -1,0 +1,10 @@
+datos_preparados/
+datos_prueba/
+datos_preparados.zip
+nuscenes/
+estado/
+gen/
+__pycache__/
+*.pyc
+.env
+proyecto.tgz

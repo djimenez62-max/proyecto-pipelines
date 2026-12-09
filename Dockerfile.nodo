@@ -1,0 +1,17 @@
+# Imagen de NODO preparada para los 3 modelos: Python, scikit-learn y PyTorch (CPU) fijos.
+# Ningún trabajo instala nada mientras corre.
+FROM python:3.13-slim
+ENV PYTHONUNBUFFERED=1 PYTHONPATH=/app OMP_NUM_THREADS=1 HILOS_TORCH=1
+WORKDIR /app
+COPY requisitos_nodo.txt .
+RUN pip install --no-cache-dir -r requisitos_nodo.txt
+COPY proto ./proto
+RUN mkdir gen && python -m grpc_tools.protoc -I proto --python_out=gen --grpc_python_out=gen proto/pipelines.proto
+COPY common ./common
+COPY nodo ./nodo
+COPY medicion ./medicion
+# HEALTH CHECK: el nodo escribe /tmp/listo en cada latido SOLO si sus datos están completos
+# y su hash coincide. Si el archivo es viejo o no existe, el contenedor sale "unhealthy".
+HEALTHCHECK --interval=5s --timeout=3s --start-period=20s --retries=3 \
+  CMD python -c "import os,sys,time; sys.exit(0 if time.time()-os.path.getmtime('/tmp/listo')<15 else 1)"
+CMD ["python", "-m", "nodo.nodo"]

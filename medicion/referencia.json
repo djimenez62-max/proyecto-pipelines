@@ -1,0 +1,78 @@
+{
+  "_nota": "Conjunto de referencia del PDF: 8 lineales + 18 MLP + 8 CNN = 34 trabajos. Las épocas de la CNN se ajustan para que un trabajo dure al menos 1 minuto.",
+  "semilla": 42,
+  "peticiones": [
+    {
+      "modelo": "lineal",
+      "config": {
+        "objetivo": "puntos_lidar",
+        "normalizar": true
+      },
+      "grid": {
+        "tipo": [
+          "ridge",
+          "lasso"
+        ],
+        "alpha": [
+          0.01,
+          0.1,
+          1,
+          10
+        ]
+      }
+    },
+    {
+      "modelo": "mlp",
+      "config": {
+        "objetivo": "puntos_lidar",
+        "lote": 256
+      },
+      "grid": {
+        "capas": [
+          [
+            32
+          ],
+          [
+            64,
+            32
+          ],
+          [
+            128,
+            64
+          ]
+        ],
+        "tasa": [
+          0.001,
+          0.003,
+          0.01
+        ],
+        "epocas": [
+          20,
+          40
+        ]
+      }
+    },
+    {
+      "modelo": "cnn",
+      "config": {
+        "capas_conv": 2,
+        "lote": 64,
+        "epocas": 15
+      },
+      "grid": {
+        "filtros": [
+          8,
+          16
+        ],
+        "tasa": [
+          0.001,
+          0.003
+        ],
+        "tam_imagen": [
+          32,
+          64
+        ]
+      }
+    }
+  ]
+}

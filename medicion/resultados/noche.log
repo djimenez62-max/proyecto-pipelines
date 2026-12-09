@@ -1,0 +1,36 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261207233009
+Username: DANIEL\danyg
+RunAs User: DANIEL\danyg
+Configuration Name: 
+Machine: DANIEL (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\medicion\noche.ps1
+Process ID: 9592
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is medicion\resultados\noche.log
+== 11:30:09 p. m. Levantando coordinador y 1 nodo
+
+
+== 11:30:15 p. m. 1) Calibrando CNN
+
+== 11:30:59 p. m. 2) T_base (3 repeticiones)
+
+== 12:40:03 a. m. 3) T_distribuido con 1 nodo (3 repeticiones)
+
+== 01:48:54 a. m. 4) Reporte preliminar
+
+== 01:48:56 a. m. 5) Guardando logs como evidencia
+== Terminado en 139 minutos
+**********************
+Windows PowerShell transcript end
+End time: 20261208014858
+**********************

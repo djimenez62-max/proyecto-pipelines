@@ -1,0 +1,11 @@
+nuscenes
+estado
+gen
+datos_prueba
+datos_preparados.zip
+**/__pycache__
+.git
+proyecto.tgz
+datos_preparados
+medicion/resultados
+docs

@@ -1,0 +1,19 @@
+# Imagen del COORDINADOR. La misma imagen corre el dashboard y las herramientas (cliente,
+# medición, experimentos, demo): ninguno necesita PyTorch.
+FROM python:3.13-slim
+ENV PYTHONUNBUFFERED=1 PYTHONPATH=/app
+WORKDIR /app
+COPY requisitos_coordinador.txt .
+RUN pip install --no-cache-dir -r requisitos_coordinador.txt
+COPY proto ./proto
+RUN mkdir gen && python -m grpc_tools.protoc -I proto --python_out=gen --grpc_python_out=gen proto/pipelines.proto
+COPY common ./common
+COPY coordinador ./coordinador
+COPY cliente ./cliente
+COPY dashboard ./dashboard
+COPY medicion ./medicion
+COPY experimentos ./experimentos
+COPY pruebas ./pruebas
+HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=3 \
+  CMD python -c "import grpc; grpc.channel_ready_future(grpc.insecure_channel('localhost:50051')).result(timeout=2)"
+CMD ["python", "-m", "coordinador.servidor"]

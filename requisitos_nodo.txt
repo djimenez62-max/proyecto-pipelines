@@ -1,0 +1,9 @@
+# Imagen de NODO: versiones exactas (nunca "latest"). PyTorch de solo CPU.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+scikit-learn==1.9.1
+numpy==2.5.3
+pandas==3.0.5
+grpcio==1.85.4
+grpcio-tools==1.85.4
+protobuf==7.36.1

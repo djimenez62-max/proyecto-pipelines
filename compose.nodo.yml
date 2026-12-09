@@ -1,0 +1,38 @@
+# En CADA laptop (también en la del coordinador):
+#   docker compose -f compose.nodo.yml up -d --build
+# Antes: copiar .env.ejemplo a .env y poner la IP del coordinador y el nombre de la laptop.
+# Varios nodos en una sola laptop (pruebas):  ... up -d --scale nodo=2
+name: pipelines-nodo
+
+services:
+  nodo:
+    build: {context: ., dockerfile: Dockerfile.nodo}
+    image: pipelines-nodo
+    environment:
+      GRPC_DNS_RESOLVER: native          # resolvedor DNS del sistema (Docker Desktop en Windows)
+      NODO_ID: ${NODO_ID:-laptop}
+      DIRECCION_COORDINADOR: ${DIRECCION_COORDINADOR:-host.docker.internal:50051}
+      CARPETA_DATOS: /datos
+      CUPOS: ${CUPOS:-lineal=4,mlp=3,cnn=2}        # BULKHEAD: tope por modelo
+      MAX_SIMULTANEOS: ${MAX_SIMULTANEOS:-4}        # trabajos a la vez en este nodo
+      LATIDO_S: ${LATIDO_S:-2}
+      INYECTAR_RETRASO_S: ${INYECTAR_RETRASO_S:-0}  # >0 = nodo lento (solo demo)
+    volumes:
+      - ./datos_preparados:/datos:ro                # copia local de los datos
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    cpus: ${CPUS_NODO:-4}                           # LÍMITES de recursos del nodo
+    mem_limit: ${MEMORIA_NODO:-6g}
+
+  base:                                             # T_base: mismos límites que un nodo
+    image: pipelines-nodo
+    profiles: [base]
+    environment:
+      CARPETA_DATOS: /datos
+      CUPOS: ${CUPOS:-lineal=4,mlp=3,cnn=2}
+      MAX_SIMULTANEOS: ${MAX_SIMULTANEOS:-4}
+    volumes:
+      - ./datos_preparados:/datos:ro
+      - ./medicion:/app/medicion                    # referencia.json y resultados/
+    command: ["python", "medicion/base.py", "--datos", "/datos", "--repeticiones", "3"]
+    cpus: ${CPUS_NODO:-4}
+    mem_limit: ${MEMORIA_NODO:-6g}

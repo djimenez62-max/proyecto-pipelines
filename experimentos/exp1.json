@@ -1,0 +1,9 @@
+{
+  "id": "EXP1",
+  "titulo": "Efecto de normalizar las variables",
+  "hipotesis": "(propuesta, el equipo puede cambiarla) Normalizar casi no cambia la regresión Ridge con alpha pequeño, pero sí ayuda al MLP, porque el descenso por gradiente es sensible a la escala de las variables.",
+  "peticiones": [
+    {"modelo": "lineal", "config": {"tipo": "ridge", "alpha": 1}, "grid": {"normalizar": [true, false]}, "semilla": 42},
+    {"modelo": "mlp", "config": {"capas": [64, 32], "tasa": 0.003, "epocas": 30}, "grid": {"normalizar": [true, false]}, "semilla": 42}
+  ]
+}
