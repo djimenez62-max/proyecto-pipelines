@@ -1,6 +1,7 @@
 # Servidor distribuido de pipelines de entrenamiento
 
 **Integrantes:** Daniel Jimenez Ortega · Luis Fabian Hernandez Herrera · Edwin Alejandro González Venegas · América Fernanda Suárez Vázquez
+**Video del proyecto:** https://www.youtube.com/watch?v=9EbY0sZdlGI
 
 Sistema distribuido que recibe peticiones para entrenar tres modelos sobre **nuScenes mini**
 (regresión lineal, MLP y CNN), las convierte en trabajos con un `job_id` determinista y los
